@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Fitness Hub</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Fitness Hub</h1>
+
+    <!-- CALORIE CALCULATOR -->
+
+    <section class="card">
+
+        <h2>Calorie Intake Calculator</h2>
+
+        <div class="input-grid">
+
+            <input type="number"
+                   id="age"
+                   placeholder="Age">
+
+            <input type="number"
+                   id="weight"
+                   placeholder="Weight (kg)">
+
+            <input type="number"
+                   id="height"
+                   placeholder="Height (cm)">
+
+        </div>
+
+        <div class="input-grid">
+
+            <select id="gender">
+
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+
+            </select>
+
+            <select id="activity">
+
+                <option value="1">Sedentary</option>
+                <option value="2">Light</option>
+                <option value="3">Moderate</option>
+                <option value="4">Active</option>
+                <option value="5">Athlete</option>
+
+            </select>
+
+            <select id="goal">
+
+                <option value="1">Cut</option>
+                <option value="2">Maintain</option>
+                <option value="3">Bulk</option>
+
+            </select>
+
+        </div>
+
+        <button onclick="calculate()">
+            Calculate
+        </button>
+
+        <div id="result" class="result-box"></div>
+
+    </section>
+
+    <!-- SMART MEAL PLANNER -->
+
+    <section class="card">
+
+        <h2>Recommended High Protein Meals</h2>
+
+        <div id="meal-recommendations"
+             class="meal-grid">
+
+        </div>
+
+    </section>
+
+    <!-- WEEKLY WORKOUT PROGRAM -->
+
+    <section class="card">
+
+        <h2>Weekly Workout Planner</h2>
+
+        <div class="program-grid">
+
+            <!-- MONDAY -->
+
+            <div class="day-card">
+
+                <h3>Monday</h3>
+
+                <select onchange="generateWorkout(this.value, 'mon')">
+
+                    <option value="">Select Workout</option>
+
+                    <option value="arms">Arm Day</option>
+                    <option value="chest">Chest Day</option>
+                    <option value="legs">Leg Day</option>
+                    <option value="back">Back Day</option>
+                    <option value="rest">Rest Day</option>
+
+                </select>
+
+                <div id="mon"
+                     class="workout-box"></div>
+
+            </div>
+
+            <!-- TUESDAY -->
+
+            <div class="day-card">
+
+                <h3>Tuesday</h3>
+
+                <select onchange="generateWorkout(this.value, 'tue')">
+
+                    <option value="">Select Workout</option>
+
+                    <option value="arms">Arm Day</option>
+                    <option value="chest">Chest Day</option>
+                    <option value="legs">Leg Day</option>
+                    <option value="back">Back Day</option>
+                    <option value="rest">Rest Day</option>
+
+                </select>
+
+                <div id="tue"
+                     class="workout-box"></div>
+
+            </div>
+
+            <!-- WEDNESDAY -->
+
+            <div class="day-card">
+
+                <h3>Wednesday</h3>
+
+                <select onchange="generateWorkout(this.value, 'wed')">
+
+                    <option value="">Select Workout</option>
+
+                    <option value="arms">Arm Day</option>
+                    <option value="chest">Chest Day</option>
+                    <option value="legs">Leg Day</option>
+                    <option value="back">Back Day</option>
+                    <option value="rest">Rest Day</option>
+
+                </select>
+
+                <div id="wed"
+                     class="workout-box"></div>
+
+            </div>
+
+            <!-- THURSDAY -->
+
+            <div class="day-card">
+
+                <h3>Thursday</h3>
+
+                <select onchange="generateWorkout(this.value, 'thu')">
+
+                    <option value="">Select Workout</option>
+
+                    <option value="arms">Arm Day</option>
+                    <option value="chest">Chest Day</option>
+                    <option value="legs">Leg Day</option>
+                    <option value="back">Back Day</option>
+                    <option value="rest">Rest Day</option>
+
+                </select>
+
+                <div id="thu"
+                     class="workout-box"></div>
+
+            </div>
+
+            <!-- FRIDAY -->
+
+            <div class="day-card">
+
+                <h3>Friday</h3>
+
+                <select onchange="generateWorkout(this.value, 'fri')">
+
+                    <option value="">Select Workout</option>
+
+                    <option value="arms">Arm Day</option>
+                    <option value="chest">Chest Day</option>
+                    <option value="legs">Leg Day</option>
+                    <option value="back">Back Day</option>
+                    <option value="rest">Rest Day</option>
+
+                </select>
+
+                <div id="fri"
+                     class="workout-box"></div>
+
+            </div>
+
+            <!-- SATURDAY -->
+
+            <div class="day-card">
+
+                <h3>Saturday</h3>
+
+                <select onchange="generateWorkout(this.value, 'sat')">
+
+                    <option value="">Select Workout</option>
+
+                    <option value="arms">Arm Day</option>
+                    <option value="chest">Chest Day</option>
+                    <option value="legs">Leg Day</option>
+                    <option value="back">Back Day</option>
+                    <option value="rest">Rest Day</option>
+
+                </select>
+
+                <div id="sat"
+                     class="workout-box"></div>
+
+            </div>
+
+            <!-- SUNDAY -->
+
+            <div class="day-card">
+
+                <h3>Sunday</h3>
+
+                <select onchange="generateWorkout(this.value, 'sun')">
+
+                    <option value="">Select Workout</option>
+
+                    <option value="arms">Arm Day</option>
+                    <option value="chest">Chest Day</option>
+                    <option value="legs">Leg Day</option>
+                    <option value="back">Back Day</option>
+                    <option value="rest">Rest Day</option>
+
+                </select>
+
+                <div id="sun"
+                     class="workout-box"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
